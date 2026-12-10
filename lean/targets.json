@@ -24,6 +24,30 @@
           "value": "A235280 的数表以字母表 $\\{0,\\ldots,4\\}$ 和对角线和的绝对差 $5$ 为基准。猜想询问，按给定的两种方式同时扩大字母表并增大所要求的差，是否会保持每个矩形尺寸的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "When a size index is one that axis has two actual cells. A zero index is outside the assertion, and the rightmost and bottommost legal block positions remain within the array.",
+        "correspondence": {
+          "conclusion": "The three indexed counts agree for each admissible pair. The frozen conjunction expresses C(4,5;n,k)=C(5,7;n,k) and C(5,7;n,k)=C(6,9;n,k).",
+          "correspondence": "One-based source block corners translate to the zero-based Fin n and Fin k. The finite alphabet includes both endpoints, and the Lean subtype cardinality counts exactly the indexed legal grids.",
+          "definitions": "The frozen grid is a function from Fin (n+1) × Fin (k+1) into Fin (M+1). Its legal subtype checks every adjacent two-by-two block through integer subtraction and Int.natAbs.",
+          "hypotheses": "The final Lean proposition quantifies n and k in the naturals and restricts both to at least one. Alphabet maximum M and stress S are nonnegative parameters of the count.",
+          "reviewer": "site-review-rUr19Z79xKWf3-492aePIEkLPTVornEkTveO9-lJ9DM",
+          "scope": "The designated target covers the three explicitly stated i values. The optional range extension and the separate recurrence claims are recorded as related questions in their own right.",
+          "source_statement": "The final COMMENTS sentence of OEIS A235280 gives 0 through 3+i and absolute diagonal-sum difference 3+2*i at the three explicit values i=1,2,3. Read it with NAME and OFFSET 1,1."
+        },
+        "dependencies": "The source correspondence uses NAME, OFFSET and the final COMMENTS sentence. The frozen Target imports Mathlib. The separately cited TrureTuring theorem supplies the existing solution.",
+        "domains": "The row and column indices are positive integers in the assertion, and the symbols are the integers from zero through the stated maximum inclusive.",
+        "evidence": {
+          "audit_sha256": "ca1c1e1ee457e1e4cdbe178c1828bf3025472d05da25f54b2693a57dd15de91a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "37b946618a70193d4e83f1b22d70870c0f2664a9e52d44cd4583c4edf2026eda"
+        },
+        "nonvacuity": "The source table records 40 at n=k=1 for the baseline, and each compared legal subtype admits a single-block example at that size.",
+        "preparer": "site-publication-0ab3ad9f7ee81e34f463d3f30376111335f48beb",
+        "reviewer": "site-review-rUr19Z79xKWf3-492aePIEkLPTVornEkTveO9-lJ9DM",
+        "source_sha256": "2c0d60c6b54b947575e89d70447be28a9827dfab4b5518fa68b4338510458c4d",
+        "target_digest": "ad0162d0071a67e2475f85c6052cad80b208a39db6e631229678ff0e3e5ef403"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "0ab3ad9f7ee81e34f463d3f30376111335f48beb",
         "sha256": "2c0d60c6b54b947575e89d70447be28a9827dfab4b5518fa68b4338510458c4d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ad0162d0071a67e2475f85c6052cad80b208a39db6e631229678ff0e3e5ef403"
     }
   }
