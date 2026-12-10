@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both minimal positive indices are covered, including n=k=1. An index equal to zero fails its explicit hypothesis.",
+      "clause": "positive-index-domain",
+      "conclusion": "At each admissible pair the target requires both adjacent equalities among the three counts.",
+      "definitions": "The source indices label blocks along the two axes. The represented array has n+1 rows and k+1 columns.",
+      "dependencies": "The domain correspondence uses the archived NAME and OFFSET and the frozen Lean universal binders with the two natural inequalities.",
+      "hypotheses": "The separate bounds 1 ≤ n and 1 ≤ k express both positive-integer assumptions from the manuscript and the two offset entries.",
+      "nonvacuity": "Both size hypotheses hold at n=k=1. The source table starts with this pair and lists 40 for the baseline count.",
+      "quantifiers": "The target takes every pair of natural numbers n and k independently, then restricts each coordinate to the positive domain.",
+      "scope_and_credit": "The positive-index scope comes from Hardin’s A235280 entry. The Lean domain is the same for its three explicitly listed parameter choices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints 0 and M are included. When M=0 the alphabet has one symbol, and n=k=1 gives four indexed cells.",
+      "clause": "indexed-grid-and-alphabet",
+      "conclusion": "The function type represents every literal rectangular array of the prescribed size and alphabet, with one entry at each indexed position.",
+      "definitions": "The product of Fin (n + 1) and Fin (k + 1) is the row-column domain of the function. Fin (M + 1) represents the symbols zero through M.",
+      "dependencies": "The grid clause uses only finite ordinals, their product, and a function type. Block legality is checked separately by its predicate.",
+      "hypotheses": "Natural parameters make M and S nonnegative. The positivity hypotheses on the indices are imposed by the final assertion.",
+      "nonvacuity": "The grid type admits a constant-zero function at each specified size since zero belongs to every indicated alphabet.",
+      "quantifiers": "The count is defined at each nonnegative M and S and each positive size pair used in the claim. The final equalities fix three M values.",
+      "scope_and_credit": "Hardin’s NAME fixes the baseline alphabet and the COMMENT gives the two alternate alphabets. The frozen abbreviation represents all three in the same way.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last admissible corner accesses the final array row and column through succ, and n=k=1 gives exactly one corner.",
+      "clause": "local-diagonal-condition",
+      "conclusion": "For every block Lean requires the absolute difference of the two diagonal sums to equal S with the same four indexed entries.",
+      "definitions": "The diagonal is formed by the two castSucc coordinates and the two succ coordinates. The antidiagonal uses one castSucc and one succ in each corner.",
+      "dependencies": "The predicate uses the finite-ordinal embeddings castSucc and succ to select consecutive positions and uses integer absolute difference.",
+      "hypotheses": "For an array over the specified alphabet, each contiguous block must meet the same declared stress S at its own corner.",
+      "nonvacuity": "At n=k=1 put M and S−M on the main diagonal and zero on the antidiagonal. For the three stated pairs, S−M equals 1, 2, and 3 respectively, all inside the relevant alphabets.",
+      "quantifiers": "Every r in Fin n and c in Fin k is tested. These zero-based corners correspond bijectively to the manuscript’s one-based block indices.",
+      "scope_and_credit": "This is the contiguous subblock requirement in Hardin’s NAME and final COMMENT. The frozen display states the index range explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A negative signed difference gives the same stress as the positive difference of the same magnitude. Equal diagonal sums give stress zero.",
+      "clause": "integer-subtraction",
+      "conclusion": "The natural absolute value of the signed integer difference equals the nonnegative stress S for each contiguous block.",
+      "definitions": "Each entry is coerced from its finite ordinal value to the integers before either sum is formed. Int.natAbs sends the signed difference to its natural absolute value.",
+      "dependencies": "Explicit integer coercions fix the type of addition and subtraction before Int.natAbs and the final equality in the naturals.",
+      "hypotheses": "The candidate entries are nonnegative integers in the prescribed alphabet. Their diagonal sums can occur in either order.",
+      "nonvacuity": "At n=k=1, the baseline block with rows (0,4) and (1,0) has signed difference −5 and absolute stress 5.",
+      "quantifiers": "The same integer calculation is evaluated at each corner for every candidate grid in the count.",
+      "scope_and_credit": "Hardin’s wording that one diagonal sum differs from the other by a fixed magnitude determines the symmetric condition, which the frozen assumptions make explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The function space and legal subtype are finite for each fixed parameter tuple. The first admissible size counts legal two-by-two arrays.",
+      "clause": "count-indexed-arrays",
+      "conclusion": "The numeric result is the number of legal indexed arrays with their row and column positions fixed.",
+      "definitions": "Nat.card measures the subtype of all grid functions that satisfy hardinA235280Legal S. Each indexed array is counted once.",
+      "dependencies": "The cardinality uses the finite grid type, the block predicate, and Mathlib’s Nat.card. The subtype introduces no array equivalence relation.",
+      "hypotheses": "Membership in the subtype uses precisely the given grid alphabet and the same legality test at every contiguous block.",
+      "nonvacuity": "The source gives a positive baseline count of 40 at n=k=1. For each stated pair the single-block witness described in the legality clause supplies a member of its subtype.",
+      "quantifiers": "At each fixed quadruple M, S, n, k the cardinality runs over all indexed arrays satisfying the block condition.",
+      "scope_and_credit": "The letter C parameterizes Hardin’s literal array count. The source’s named count T(n,k) is the case M=4 and S=5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes n=1 or k=1 and all larger positive dimensions with the same three pairs.",
+      "clause": "three-counts-agree",
+      "conclusion": "The chain asserts agreement of the baseline and both comparison counts. The conjunction states the first equals the second and the second equals the third.",
+      "definitions": "The COMMENT uses alphabet maximum 3+i and stress 3+2*i. At i=1,2,3 these give the ordered pairs (4,5), (5,7), and (6,9).",
+      "dependencies": "Both equations use the frozen cardinality definition. The fixed upstream a235280 theorem has exactly the same hypotheses and conjunction after unfolding the corresponding definitions.",
+      "hypotheses": "The same two lower bounds 1 ≤ n and 1 ≤ k apply to the entire conjunction, with no extra numerical assumptions on the dimensions.",
+      "nonvacuity": "At n=k=1 the positive-index predicates are simultaneously satisfiable and each count is taken over a finite grid type with a legal single-block example.",
+      "quantifiers": "Both adjacent equalities hold under the same universal quantifiers over the positive row and column parameters.",
+      "scope_and_credit": "The three explicit choices are the empirical observation credited to R. H. Hardin. The parenthetical extension and the FORMULA recurrences have their own coordinates. The prior proof of the frozen comparison is the cited TrureTuring declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "37b946618a70193d4e83f1b22d70870c0f2664a9e52d44cd4583c4edf2026eda",
+  "repository": "lean4human/L4H-20261210-102002-A8D8-hardin-a235280-alphabet-comparison",
+  "reviewer_operation": "site-review-rUr19Z79xKWf3-492aePIEkLPTVornEkTveO9-lJ9DM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states both positive index assumptions, the full grid and alphabet, the universally applied signed-integer diagonal calculation, the indexed count, and both equalities among the three explicit parameter choices in the OEIS A235280 COMMENT. NAME fixes the baseline count and OFFSET sets the two starting indices to one. Each clause is anchored to exact spans in the frozen manuscript and Target. The COMMENT parenthetical about extensions and the FORMULA recurrence claims are separate items.",
+  "source_digest": "2c0d60c6b54b947575e89d70447be28a9827dfab4b5518fa68b4338510458c4d",
+  "target_id": "proposition"
+}
